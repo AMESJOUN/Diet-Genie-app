@@ -41,11 +41,11 @@ export async function extractDietaryInformation(input: ExtractDietaryInformation
 
 const prompt = ai.definePrompt({
   name: 'extractDietaryInformationPrompt',
-  input: {schema: ExtractDietaryInformationInputSchema},
+  input: {schema: z.object({ dietPlanText: z.string() })},
   output: {schema: ExtractDietaryInformationOutputSchema},
   prompt: `You are a dietary expert. Extract the meals, ingredients, calories, and macros (protein, fat, carbs) from the following diet plan.  Pay close attention to the formatting of the meal plan and extract the appropriate information.  If calorie and macro information is not available for a given meal, omit those fields.
 
-Diet plan: {{{ dietPlanText }}`,
+Diet plan: {{{ dietPlanText }}}`,
 });
 
 const extractDietaryInformationFlow = ai.defineFlow(
